@@ -1,0 +1,12 @@
+# shellcheck shell=sh
+# update: pull the repo, re-apply everything, upgrade.
+
+step pull
+step prereqs
+step packages
+step directories
+step migrate
+step backup
+step symlinks
+step runtimes
+step gitsign

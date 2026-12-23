@@ -1,0 +1,3 @@
+# GitLab identity, pulled in by the includeIf conditions in `config`.
+[user]
+    email = 24894647-racongiu@users.noreply.gitlab.com

@@ -1,0 +1,14 @@
+# Stays in the repo, never linked into $HOME.
+# Read by setup/steps/backup.sh too: keep each entry as ^/name$
+# (.DS_Store aside).
+^/\.git$
+^/\.gitignore$
+^/\.github$
+^/\.idea$
+^/\.stow-local-ignore$
+^/Brewfile$
+^/LICENSE$
+^/README\.md$
+^/run$
+^/setup$
+\.DS_Store

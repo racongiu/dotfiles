@@ -1,0 +1,91 @@
+[user]
+    name = Raphaël Congiusti
+    email = 122828688+racongiu@users.noreply.github.com
+
+[column]
+    ui = auto
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    sort = version:refname
+
+[init]
+    defaultBranch = main
+
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+    # Follows $EDITOR, unlike the built-in "nvimdiff".
+    tool = editor
+
+[difftool]
+    prompt = false
+
+[difftool "editor"]
+    cmd = \"$EDITOR\" -d \"$LOCAL\" \"$REMOTE\"
+
+[merge]
+    tool = editor
+    conflictStyle = zdiff3
+
+[mergetool "editor"]
+    # LOCAL / BASE / REMOTE on top, MERGED (the one to save) below.
+    cmd = \"$EDITOR\" -d \"$LOCAL\" \"$BASE\" \"$REMOTE\" \"$MERGED\" -c '4wincmd w' -c 'wincmd J'
+    # An editor's exit code says nothing about the merge: git must ask.
+    trustExitCode = false
+
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+
+[help]
+    autocorrect = prompt
+
+[commit]
+    verbose = true
+
+[push]
+    autoSetupRemote = true
+    followTags = true
+
+[pull]
+    rebase = true
+
+[rebase]
+    autoSquash = true
+    autoStash = true
+    updateRefs = true
+
+[rerere]
+    enabled = true
+    autoupdate = true
+
+[transfer]
+    fsckObjects = true
+
+# --- Signing, with an SSH key ---
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    # Homebrew's: Apple's ssh-keygen cannot read FIDO2 (sk-*) keys.
+    program = /opt/homebrew/opt/openssh/bin/ssh-keygen
+    allowedSignersFile = ~/.config/git/allowed_signers
+
+# --- Per-forge identity ---
+# GitHub is the default, at the top. GitLab takes over by path, for a
+# `git init` with no remote yet, and by remote URL, for a clone anywhere.
+[includeIf "gitdir:~/lab/gitlab/"]
+    path = config.gitlab
+[includeIf "hasconfig:remote.*.url:git@gitlab.com:**/**"]
+    path = config.gitlab
+
+# --- This machine ---
+# Not versioned: turns signing on when this machine has the key.
+[include]
+    path = config.local

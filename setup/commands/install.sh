@@ -1,0 +1,11 @@
+# shellcheck shell=sh
+# install: set up this machine. Safe to re-run.
+
+step prereqs
+step packages
+step directories
+step migrate
+step backup
+step symlinks
+step runtimes
+step gitsign

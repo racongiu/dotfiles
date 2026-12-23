@@ -1,0 +1,27 @@
+#!/bin/sh
+# Usage: ./run install | ./run update
+set -eu
+
+DOTFILES=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+SETUP=$DOTFILES/setup
+# shellcheck source=setup/lib/util.sh
+. "$SETUP/lib/util.sh"
+
+# The only OS check. Linux gets its branch here.
+case "$(uname -s)" in
+  Darwin) OS=macos ;;
+  *) die "unsupported OS: $(uname -s) (macOS only for now)" ;;
+esac
+
+case "${1:-}" in
+  install | update) COMMAND=$1 ;;
+  *)
+    printf 'usage: %s install|update\n' "${0##*/}" >&2
+    exit 2
+    ;;
+esac
+export DOTFILES OS COMMAND
+
+# shellcheck source=/dev/null
+. "$SETUP/commands/$COMMAND.sh"
+info "$COMMAND: done"
