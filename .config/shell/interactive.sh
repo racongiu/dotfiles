@@ -8,6 +8,49 @@ if [ -n "${ZSH_VERSION:-}" ]; then _shell=zsh; else _shell=bash; fi
 # Follows the directory you are in: tool versions and project variables.
 command -v mise >/dev/null 2>&1 && eval "$(mise activate "$_shell")"
 
+# --- gpg ---
+# The terminal gpg asks its passphrase on. Without one, tty prints an error.
+if command -v gpg >/dev/null 2>&1 && [ -t 0 ]; then
+  GPG_TTY=$(tty)
+  export GPG_TTY
+fi
+
+# --- zoxide ---
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init "$_shell")"
+
+# --- fzf ---
+if command -v fzf >/dev/null 2>&1; then
+  # Hidden files included, .git left out.
+  if command -v fd >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git --strip-cwd-prefix'
+  else
+    export FZF_DEFAULT_COMMAND="find . -path '*/.git' -prune -o -type f -print"
+  fi
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+  export FZF_DEFAULT_OPTS='
+--height=60%
+--layout=reverse
+--border=rounded
+--prompt=" "
+--pointer=" "
+--preview-window=right:65%:wrap:border-left'
+
+  # The quotes are for fzf, which parses this string itself.
+  # shellcheck disable=SC2089,SC2090
+  if command -v bat >/dev/null 2>&1; then
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=plain,numbers --line-range=:500 {}'"
+  else
+    export FZF_CTRL_T_OPTS="--preview 'head -n 500 -- {}'"
+  fi
+
+  # Ctrl-R, Ctrl-T and Alt-C. Silent with an fzf too old to know the option.
+  eval "$(fzf --"$_shell" 2>/dev/null)"
+fi
+
+# --- starship ---
+command -v starship >/dev/null 2>&1 && eval "$(starship init "$_shell")"
+
 unset _shell
 
 # --- Files ---
@@ -29,6 +72,19 @@ alias df='df -h'
 alias v='nvim'
 alias c='clear'
 alias path='printf "%s\n" "$PATH" | tr ":" "\n"'
+
+# --- C ---
+# On macOS plain gcc is Apple's clang, and Homebrew's is gcc-<version>. Found
+# by name, highest version first, so the alias follows what brew installs.
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+  _gcc=$(find "$HOMEBREW_PREFIX/bin" -name 'gcc-[0-9]*' 2>/dev/null |
+    sed 's|.*/||' | sort -t- -k2 -n | tail -1)
+  # shellcheck disable=SC2139 # expanded now on purpose: the name just found
+  [ -z "$_gcc" ] || alias gcc="$_gcc"
+  unset _gcc
+fi
+# Same story for make: Homebrew's is gmake, plain make is Apple's old one.
+command -v gmake >/dev/null 2>&1 && alias make='gmake'
 
 # --- Git ---
 alias gad='git add'

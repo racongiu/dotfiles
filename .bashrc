@@ -15,6 +15,15 @@ case "${PROMPT_COMMAND:-}" in
   *) PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;;
 esac
 
+# --- vi mode ---
+set -o vi
+
+# --- Completion ---
+# bash-completion, with what Homebrew's packages ship.
+# shellcheck source=/dev/null
+[[ -r "${HOMEBREW_PREFIX:-}/etc/profile.d/bash_completion.sh" ]] &&
+  source "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
+
 # --- Tools and aliases, shared with zsh ---
 # shellcheck source=/dev/null
 [[ -r ~/.config/shell/interactive.sh ]] && source ~/.config/shell/interactive.sh

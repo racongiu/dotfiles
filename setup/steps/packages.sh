@@ -10,3 +10,7 @@ case "$COMMAND" in
   *) _upgrade=--no-upgrade ;;
 esac
 brew bundle --file="$DOTFILES/Brewfile" "$_upgrade"
+
+# zsh refuses to load completions from a directory that others can write to,
+# and Homebrew creates this one group-writable.
+chmod go-w "$HOMEBREW_PREFIX/share"

@@ -17,3 +17,9 @@ done <<HISTORIES
 .python_history .local/share/python/history
 .node_repl_history .local/state/node/history
 HISTORIES
+
+# deja gets the zsh history once: only while it has no database yet.
+_history=$HOME/.local/state/zsh/history
+if has deja && [ -r "$_history" ] && [ ! -e "$HOME/.local/share/deja/deja.db" ]; then
+  deja import --file "$_history"
+fi
