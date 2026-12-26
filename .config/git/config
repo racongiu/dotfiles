@@ -2,6 +2,23 @@
     name = Raphaël Congiusti
     email = 122828688+racongiu@users.noreply.github.com
 
+# --- Pager: delta ---
+[core]
+    # A script, not delta itself: it picks the light or dark flavour.
+    pager = ~/.config/scripts/theme/delta.sh
+
+[include]
+    path = catppuccin.gitconfig
+
+[delta]
+    # Used only when delta runs without the script, which passes its own.
+    features = catppuccin-mocha
+    side-by-side = true
+    line-numbers = true
+    # n and N jump from file to file.
+    navigate = true
+    file-modified-label = modified:
+
 [column]
     ui = auto
 

@@ -1,0 +1,8 @@
+# Line numbers, git changes in the margin, the file name on top.
+--style="numbers,changes,header"
+--paging="auto"
+
+# Follows the system: light or dark.
+--theme="auto:system"
+--theme-dark="Catppuccin Mocha"
+--theme-light="Catppuccin Latte"

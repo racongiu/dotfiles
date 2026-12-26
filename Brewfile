@@ -15,6 +15,12 @@ brew "fzf-tab"
 brew "deja"
 brew "zsh-syntax-highlighting"
 
+# Terminal
+cask "ghostty"
+cask "kitty"
+cask "font-jetbrains-mono-nerd-font"
+brew "tmux"
+
 # Fallback shell
 brew "bash"
 brew "bash-completion@2"
@@ -22,6 +28,9 @@ brew "bash-completion@2"
 # Git: FIDO2 keys, which Apple's OpenSSH cannot read
 brew "openssh"
 brew "libfido2"
+
+# Git: diffs
+brew "git-delta"
 
 # YubiKey management
 brew "ykman"

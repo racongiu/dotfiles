@@ -9,4 +9,5 @@ step migrate
 step backup
 step symlinks
 step runtimes
+step plugins
 step gitsign

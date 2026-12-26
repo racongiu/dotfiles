@@ -3,6 +3,7 @@
 .config/git/allowed_signers
 .config/zsh/.zcompdump*
 .config/zsh/.zsh_sessions/
+.config/tmux/plugins/
 
 .idea/
 .DS_Store

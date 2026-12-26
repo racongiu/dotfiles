@@ -55,10 +55,10 @@ fi
 [[ -r ~/.config/shell/interactive.sh ]] && source ~/.config/shell/interactive.sh
 
 # --- deja ---
-# Suggestions while typing. Ctrl-L accepts, Ctrl-N cycles: Tab stays with
+# Suggestions while typing. Ctrl-E accepts, Ctrl-N cycles: Tab stays with
 # fzf-tab. An empty key is a shortcut left unbound.
 if (( $+commands[deja] )); then
-  export DEJA_ACCEPT_KEY='^L'
+  export DEJA_ACCEPT_KEY='^E'
   export DEJA_CYCLE_KEY='^N'
   export DEJA_CYCLE_FUZZY_KEY=
   export DEJA_CYCLE_FUZZY_BACK_KEY=

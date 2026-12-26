@@ -1,0 +1,24 @@
+# Follows the system, and tells the programs inside when it switches.
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+
+macos-option-as-alt = true
+
+window-decoration = true
+window-padding-x = 10
+window-padding-y = 10
+
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 21
+
+cursor-style = block
+# Without this, the shell integration turns the cursor into a bar at the prompt.
+shell-integration-features = no-cursor
+adjust-cell-height = 35%
+
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 2
+
+background-blur = 20
+background-opacity = 0.96
+
+copy-on-select = clipboard
