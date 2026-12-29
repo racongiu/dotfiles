@@ -1,0 +1,4 @@
+# uv uses only the Pythons it installs itself, never the one from mise: a
+# project's environment then survives a mise upgrade. Plain `python` stays
+# the one from mise.
+python-preference = "only-managed"

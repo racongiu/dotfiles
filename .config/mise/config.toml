@@ -8,6 +8,6 @@ rust = "1"
 # Completion of the mise command.
 usage = "latest"
 
-# Linters for this repo.
+# Linter and formatter.
 shellcheck = "0.11"
 shfmt = "3.13"

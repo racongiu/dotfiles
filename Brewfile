@@ -15,6 +15,12 @@ brew "fzf-tab"
 brew "deja"
 brew "zsh-syntax-highlighting"
 
+# Command line
+brew "ripgrep"
+brew "jq"
+brew "tree"
+brew "btop"
+
 # Terminal
 cask "ghostty"
 cask "kitty"
@@ -29,8 +35,9 @@ brew "bash-completion@2"
 brew "openssh"
 brew "libfido2"
 
-# Git: diffs
+# Git: diffs and interface
 brew "git-delta"
+brew "lazygit"
 
 # YubiKey management
 brew "ykman"
@@ -40,13 +47,33 @@ brew "sops"
 brew "age"
 brew "age-plugin-yubikey"
 
-# C toolchain
+# Build
 brew "gcc"
 brew "make"
+brew "cmake"
+brew "just"
+
+# Python
+brew "uv"
+
+# Network
+brew "xh"
+brew "cloudflared"
 
 # Infrastructure
 brew "ansible"
 
 # Applications
 cask "firefox"
+cask "google-chrome"
+cask "raycast"
+cask "obsidian"
+cask "claude"
+cask "claude-code@latest"
 cask "jetbrains-toolbox"
+cask "gitkraken"
+cask "bruno"
+cask "postman"
+cask "docker-desktop"
+cask "keymapp"
+#cask "bazecor"

@@ -1,0 +1,14 @@
+---
+# Only what differs from the defaults. No theme: lazygit uses the terminal's
+# colours, which already follow light and dark.
+# lazygit rewrites this file itself when a new version renames a setting.
+git:
+  # Diffs through delta, with the same script as git's pager. A click on a
+  # line number opens the file there.
+  diffRenderers:
+    - command: >-
+        ~/.config/scripts/theme/delta.sh --paging=never --hyperlinks
+        --hyperlinks-file-link-format=lazygit-edit://{path}:{line}
+
+gui:
+  nerdFontsVersion: "3"
