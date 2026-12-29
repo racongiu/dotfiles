@@ -6,6 +6,7 @@ step prereqs
 step packages
 step directories
 step migrate
+step nvim
 step backup
 step symlinks
 step runtimes
