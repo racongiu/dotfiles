@@ -73,6 +73,28 @@ alias v='nvim'
 alias c='clear'
 alias path='printf "%s\n" "$PATH" | tr ":" "\n"'
 
+# --- Find with fzf ---
+# fcd goes to a directory, fv opens a file in nvim, f copies a file's path.
+# Leaving the list without choosing does nothing.
+if command -v fzf >/dev/null 2>&1; then
+  fcd() {
+    if command -v fd >/dev/null 2>&1; then
+      set -- "$(fd --type d --hidden --exclude .git --strip-cwd-prefix | fzf)"
+    else
+      set -- "$(find . -path '*/.git' -prune -o -type d -print | fzf)"
+    fi
+    [ -z "$1" ] || cd "$1" || return
+  }
+  fv() {
+    set -- "$(fzf)"
+    [ -z "$1" ] || nvim "$1"
+  }
+  f() {
+    set -- "$(fzf)"
+    [ -z "$1" ] || printf '%s' "$1" | pbcopy
+  }
+fi
+
 # --- C ---
 # On macOS plain gcc is Apple's clang, and Homebrew's is gcc-<version>. Found
 # by name, highest version first, so the alias follows what brew installs.
@@ -105,3 +127,20 @@ alias gconf='git config --list --show-origin --show-scope'
 # ghc / glc <repo>: clone into $GHREPOS / $GLREPOS, and cd there.
 ghc() { git clone -- "git@github.com:${GITUSER}/$1.git" "${GHREPOS}/$1" && cd -- "${GHREPOS}/$1" || return 1; }
 glc() { git clone -- "git@gitlab.com:${GLUSER}/$1.git" "${GLREPOS}/$1" && cd -- "${GLREPOS}/$1" || return 1; }
+
+# --- Kubernetes ---
+alias k='kubectl'
+alias kc='kubectx'
+alias kns='kubens'
+alias kl='kubectl logs --follow'
+alias ke='kubectl exec --stdin --tty'
+
+# --- Docker ---
+alias dps='docker ps'
+alias dco='docker compose'
+
+# --- Network ---
+# Open ports of a machine, with what runs behind each one and its version.
+# The result also goes to a file named nmap, in the current directory.
+alias scan='nmap -sC -sV -oN nmap'
+alias http='xh'

@@ -20,6 +20,7 @@ brew "ripgrep"
 brew "jq"
 brew "tree"
 brew "btop"
+brew "htop"
 
 # Terminal
 cask "ghostty"
@@ -59,9 +60,16 @@ brew "uv"
 # Network
 brew "xh"
 brew "cloudflared"
+brew "nmap"
 
 # Infrastructure
 brew "ansible"
+
+# Kubernetes
+brew "kubernetes-cli"
+brew "helm"
+brew "kubectx"
+brew "k9s"
 
 # Applications
 cask "firefox"

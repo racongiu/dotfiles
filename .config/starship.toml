@@ -2,8 +2,10 @@
 
 add_newline = false
 
-# Listed by hand: a module left out costs nothing at each prompt.
-format = "$directory$os$git_branch$git_status$nodejs$rust $character"
+# Left: what is needed to type, always the same. Right: everything else
+# starship detects in the current directory.
+format       = "$directory$os$git_branch$git_status $character"
+right_format = "$all"
 
 [os]
 disabled = false
@@ -33,6 +35,18 @@ modified   = "[●$count ](bold yellow)"
 untracked  = "[?$count ](bold white)"
 deleted    = "[✘$count ](bold red)"
 conflicted = "[⚡$count ](bold red)"
+
+# Off in starship's defaults. The cluster kubectl would act on, shown as soon
+# as a context is set.
+[kubernetes]
+disabled = false
+format   = "[$symbol$context( \\($namespace\\))](bold blue) "
+
+# The Docker engine the docker command talks to, in every directory. Nothing
+# is shown for the local engine, the default one.
+[docker_context]
+only_with_files = false
+format          = "[$symbol$context](bold blue) "
 
 [nodejs]
 symbol = ""
