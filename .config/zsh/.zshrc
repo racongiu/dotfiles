@@ -1,7 +1,7 @@
 # --- History ---
 # zsh does not create this directory: without it, nothing is saved.
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
-HISTSIZE=100000
+HISTSIZE=120000
 SAVEHIST=100000
 
 setopt SHARE_HISTORY
@@ -32,6 +32,7 @@ fpath=($HOMEBREW_PREFIX/share/{zsh-completions,zsh/site-functions}(N) $fpath)
 autoload -Uz compinit
 # Dump and cache under ~/.cache, not next to this file.
 compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+zstyle ':completion:*' use-cache on
 zstyle ':completion::complete:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
 # Case-insensitive.
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'

@@ -1,7 +1,7 @@
 # Ranges, not exact versions: a major version never moves on its own.
 [tools]
 neovim = "0.12"
-node = "lts"
+node = "26"
 python = "3.14"
 rust = "1"
 

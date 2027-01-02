@@ -10,9 +10,13 @@ if [ -d "$HOME/.config/nvim" ] && [ ! -L "$HOME/.config/nvim" ]; then
   backup_move .config/nvim
 fi
 
-if [ ! -e "$_nvim/.git" ]; then
-  if ! git -C "$DOTFILES" submodule update --init .config/nvim; then
-    warn "nvim config not cloned (SSH access to GitHub?)"
+# Cloned at the tip of its branch, not at the recorded commit, which the
+# remote may no longer have. A clone that failed halfway has no commit checked
+# out, so the next run tries again.
+if ! git -C "$_nvim" rev-parse --quiet --verify HEAD >/dev/null 2>&1 ||
+  [ "$(git -C "$_nvim" rev-parse --show-toplevel 2>/dev/null)" != "$_nvim" ]; then
+  if ! git -C "$DOTFILES" submodule update --init --remote .config/nvim; then
+    warn "nvim config not cloned, see the error above"
     return 0
   fi
 fi

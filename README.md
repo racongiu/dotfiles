@@ -22,7 +22,7 @@ Silicon only, for now.
 git clone git@github.com:racongiu/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./run install
-exec zsh
+exec zsh -l
 ```
 
 The repo must live under the home directory.

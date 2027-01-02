@@ -11,7 +11,6 @@ defaults write com.apple.dock show-recents -bool false
 
 defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 defaults write com.apple.finder AppleShowAllFiles -bool true
-defaults write com.apple.finder AppleShowAllExtensions -bool true
 
 defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true

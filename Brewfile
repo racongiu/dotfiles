@@ -48,6 +48,9 @@ brew "sops"
 brew "age"
 brew "age-plugin-yubikey"
 
+# GPG
+brew "gnupg"
+
 # Build
 brew "gcc"
 brew "make"

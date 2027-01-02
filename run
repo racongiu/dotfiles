@@ -7,11 +7,8 @@ SETUP=$DOTFILES/setup
 # shellcheck source=setup/lib/util.sh
 . "$SETUP/lib/util.sh"
 
-# The only OS check. Linux gets its branch here.
-case "$(uname -s)" in
-  Darwin) OS=macos ;;
-  *) die "unsupported OS: $(uname -s) (macOS only for now)" ;;
-esac
+# The only OS check.
+[ "$(uname -s)" = Darwin ] || die "unsupported OS: $(uname -s) (macOS only for now)"
 
 case "${1:-}" in
   install | update) COMMAND=$1 ;;
@@ -20,7 +17,7 @@ case "${1:-}" in
     exit 2
     ;;
 esac
-export DOTFILES OS COMMAND
+export DOTFILES COMMAND
 
 # shellcheck source=/dev/null
 . "$SETUP/commands/$COMMAND.sh"
